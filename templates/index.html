@@ -14,6 +14,43 @@
             <p class="subtitle">Add a new task to your list</p>
 
             <form method="POST" action="/submittodoitem">
+
+                <!-- Item ID -->
+                <div class="form-group">
+                    <label for="itemId">Item ID</label>
+                    <input
+                        type="number"
+                        id="itemId"
+                        name="itemId"
+                        placeholder="Enter item ID"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+    <label for="itemUUID">Item UUID</label>
+    <input
+        type="text"
+        id="itemUUID"
+        name="itemUUID"
+        placeholder="Enter item UUID"
+        required
+    >
+</div>
+
+
+<div class="form-group">
+    <label for="itemHash">Item Hash</label>
+    <input
+        type="text"
+        id="itemHash"
+        name="itemHash"
+        placeholder="Enter item hash"
+        required
+    >
+</div>
+
+                <!-- Item Name -->
                 <div class="form-group">
                     <label for="itemName">Item Name</label>
                     <input
@@ -25,6 +62,7 @@
                     >
                 </div>
 
+                <!-- Item Description -->
                 <div class="form-group">
                     <label for="itemDescription">Item Description</label>
                     <textarea
