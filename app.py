@@ -94,6 +94,48 @@ def index():
     return render_template("index.html")
 
 
+# Task 3: To-Do item submission API
+@app.route("/submittodoitem", methods=["POST"])
+def submit_todo_item():
+    item_name = request.form.get("itemName", "").strip()
+    item_description = request.form.get("itemDescription", "").strip()
+
+    if not item_name or not item_description:
+        return jsonify({
+            "success": False,
+            "message": "Item name and description are required."
+        }), 400
+
+    if collection is None:
+        return jsonify({
+            "success": False,
+            "message": "Database is unavailable."
+        }), 503
+
+    todo_item = {
+        "itemName": item_name,
+        "itemDescription": item_description
+    }
+
+    try:
+        database = client["flask_assignment"]
+        todo_collection = database["todo_items"]
+        result = todo_collection.insert_one(todo_item)
+
+        return jsonify({
+            "success": True,
+            "message": "To-Do item saved successfully.",
+            "itemId": str(result.inserted_id)
+        }), 201
+
+    except PyMongoError as error:
+        app.logger.error("To-Do insertion failed: %s", error)
+        return jsonify({
+            "success": False,
+            "message": "Unable to save the To-Do item."
+        }), 500
+
+
 # Success page
 @app.route("/success")
 def success():
