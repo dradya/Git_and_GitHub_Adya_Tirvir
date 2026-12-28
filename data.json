@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "name": "Adya",
+        "course": "Computer Engineering",
+        "subject": "Flask and MongoDB"
+    },
+    {
+        "id": 2,
+        "name": "Student Two",
+        "course": "Computer Engineering",
+        "subject": "Python Programming"
+    },
+    {
+        "id": 3,
+        "name": "Student Three",
+        "course": "Computer Engineering",
+        "subject": "Database Management"
+    }
+]
